@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block main %}
+
+ <main class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-md-4">
+          <div class="card shadow">
+            <div class="card-header bg-danger text-white text-center">
+              <h4 class="mb-0">Calculator</h4>
+            </div>
+            <div class="card-body">
+              <form action="{% url 'calculator' %}" method="post">
+                {% csrf_token %}
+              <input type="text" id="display" class="form-control mb-3 text-end" readonly value="{% if expression %}{{ expression }}{% else %}{{result}}{% endif %}" name="expression">
+
+              <div class="row g-2">
+                <div class="col-3"><button type="button" class="btn btn-secondary w-100" onclick="clearDisplay()">C</button></div>
+                <div class="col-3"><button type="button" class="btn btn-warning w-100" onclick="appendOp('/')">÷</button></div>
+                <div class="col-3"><button type="button" class="btn btn-warning w-100" onclick="appendOp('*')">×</button></div>
+                <div class="col-3"><button type="button" class="btn btn-danger w-100" onclick="deleteLast()">⌫</button></div>
+
+                <div class="col-3"><button type="button" class="btn btn-light w-100" onclick="appendNum('7')">7</button></div>
+                <div class="col-3"><button type="button" class="btn btn-light w-100" onclick="appendNum('8')">8</button></div>
+                <div class="col-3"><button type="button" class="btn btn-light w-100" onclick="appendNum('9')">9</button></div>
+                <div class="col-3"><button type="button" class="btn btn-warning w-100" onclick="appendOp('-')">−</button></div>
+
+                <div class="col-3"><button type="button" class="btn btn-light w-100" onclick="appendNum('4')">4</button></div>
+                <div class="col-3"><button type="button" class="btn btn-light w-100" onclick="appendNum('5')">5</button></div>
+                <div class="col-3"><button type="button" class="btn btn-light w-100" onclick="appendNum('6')">6</button></div>
+                <div class="col-3"><button type="button" class="btn btn-warning w-100" onclick="appendOp('+')">+</button></div>
+
+                <div class="col-3"><button type="button" class="btn btn-light w-100" onclick="appendNum('1')">1</button></div>
+                <div class="col-3"><button type="button" class="btn btn-light w-100" onclick="appendNum('2')">2</button></div>
+                <div class="col-3"><button type="button" class="btn btn-light w-100" onclick="appendNum('3')">3</button></div>
+                <div class="col-3" rowspan="2"><button type="submit" class="btn btn-success w-100 h-100">=</button></div>
+
+                <div class="col-6"><button type="button" class="btn btn-light w-100" onclick="appendNum('0')">0</button></div>
+                <div class="col-3"><button type="button" class="btn btn-light w-100" onclick="appendNum('.')">.</button></div>
+              </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <h4><a href="{% url 'calculator' %}?history=yes">History</a></h4>
+          {% if calculations %}
+          <div class="card" style="width: 18rem;">
+            <ul class="list-group list-group-flush">
+              {% for calculation in calculations %}
+              <li class="list-group-item text-truncate"><a href="{% url 'history-details' calculation.id %}">{{ calculation.expression }}</a></li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </main>
+    
+    
+
+
+    <script>
+      const display = document.getElementById('display');
+
+      function appendNum(num) {
+        if (display.value === '0') display.value = '';
+        display.value += num;
+      }
+
+      function appendOp(op) {
+        display.value += ' ' + op + ' ';
+      }
+
+      function clearDisplay() {
+        display.value = '0';
+      }
+
+      function deleteLast() {
+        display.value = display.value.trim();
+        if (display.value.length > 1) {
+          display.value = display.value.slice(0, -1);
+        } else {
+          display.value = '0';
+        }
+      }
+
+
+    </script>
+    
+
+{% endblock %}

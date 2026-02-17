@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block main %}
+
+      <div class="row justify-content-center my-5">
+        <div class="col-12 col-md-6">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title mb-3">Temperature Converter</h5>
+
+
+                 <p class="text-center text-success">{% if converted %}result is: <span class="fw-bold">{{converted}}</span> {% endif %}</p>
+                
+                <div class="mb-3">
+                  <label for="exampleSelect" class="form-label">Convert Options</label>
+                  <form action="" method="get">
+                  <select id="exampleSelect" class="form-select" name="item" aria-label="Example select" onchange="this.form.submit()">
+                    <option selected>Choose an option</option>
+
+                    <option {% if item == 'fahrenheit' %} selected {% endif %}value="fahrenheit"> Degree to Fahrenheit </option>
+                    <option {% if item == 'degree' %} selected {% endif %}value="degree"> Fahrenheit to Degree </option>
+                  </select>
+                  </form>
+                </div>
+
+                 <form method="post">
+                  {% csrf_token %}
+
+                  <input type="hidden" name="item" value="{{item}}">
+
+                {% if item == 'fahrenheit' %}
+
+                <div class="mb-3">
+                  <label for="exampleInput" class="form-label">Degree </label>
+                  <input type="text" id="exampleInput" class="form-control" name="degree" value="{{degree}}"/>
+                </div>
+
+                {% elif item == 'degree' %}
+                
+                 <div class="mb-3">
+                  <label for="exampleInput" class="form-label">Fahrenheit </label>
+                  <input type="text" id="exampleInput" class="form-control" name="fahrenheit" value="{{fahrenheit}}" />
+                </div>
+
+                {% endif %}
+
+                <div class="d-flex justify-content-end">
+                  <button type="submit" class="btn btn-primary">Submit</button>
+                </div>
+                  </form>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+{% endblock %}
